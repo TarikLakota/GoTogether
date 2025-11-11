@@ -13,8 +13,8 @@ namespace GoTogether.Infrastructure.Common;
 /// Global exception handler for unhandled exceptions.
 /// Keeps the same ErrorDto format as the previous middleware.
 /// </summary>
-public sealed class MarketExceptionHandler(
-    ILogger<MarketExceptionHandler> logger,
+public sealed class GoTogetherExceptionHandler(
+    ILogger<GoTogetherExceptionHandler> logger,
     IHostEnvironment env
 ) : IExceptionHandler
 {
@@ -40,8 +40,8 @@ public sealed class MarketExceptionHandler(
         ctx.Response.ContentType = "application/json";
         ctx.Response.StatusCode = ex switch
         {
-            MarketNotFoundException => StatusCodes.Status404NotFound,
-            MarketConflictException or MarketBusinessRuleException => StatusCodes.Status409Conflict,
+            GoTogetherNotFoundException => StatusCodes.Status404NotFound,
+            GoTogetherConflictException or GoTogetherBusinessRuleException => StatusCodes.Status409Conflict,
             ValidationException => StatusCodes.Status400BadRequest,
             _ => StatusCodes.Status500InternalServerError
         };
@@ -59,9 +59,9 @@ public sealed class MarketExceptionHandler(
 
         switch (ex)
         {
-            case MarketNotFoundException:
-            case MarketConflictException:
-            case MarketBusinessRuleException:
+            case GoTogetherNotFoundException:
+            case GoTogetherConflictException:
+            case GoTogetherBusinessRuleException:
                 code = "entity.error";
                 message = ex.Message;
                 break;
