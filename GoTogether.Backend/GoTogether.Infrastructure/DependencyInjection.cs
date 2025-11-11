@@ -6,6 +6,8 @@ using GoTogether.Shared.Options;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Pomelo.EntityFrameworkCore.MySql.Infrastructure;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
 namespace GoTogether.Infrastructure;
@@ -34,7 +36,16 @@ public static class DependencyInjection
             }
 
             var cs = sp.GetRequiredService<IOptions<ConnectionStringsOptions>>().Value.Main;
-            options.UseSqlServer(cs);
+            
+            try 
+            {
+                options.UseMySql(cs, ServerVersion.AutoDetect(cs));
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[DB CONNECTION ERROR] {ex.Message}");
+                throw;
+            }
         });
 
         // IAppDbContext mapping
