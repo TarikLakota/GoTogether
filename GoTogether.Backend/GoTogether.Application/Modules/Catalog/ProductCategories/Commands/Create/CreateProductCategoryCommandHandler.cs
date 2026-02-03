@@ -6,7 +6,7 @@ public class CreateProductCategoryCommandHandler(IAppDbContext context)
     public async Task<int> Handle(CreateProductCategoryCommand request, CancellationToken cancellationToken)
     {
         var normalized = request.Name?.Trim();
-
+        
         if (string.IsNullOrWhiteSpace(normalized))
             throw new ValidationException("Name is required.");
 

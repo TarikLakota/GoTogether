@@ -3,7 +3,7 @@ using GoTogether.Domain.Common;
 
 namespace GoTogether.Domain.Entities.Identity;
 
-public sealed class GoTogetherUserEntity : BaseEntity
+public sealed class UserEntity : BaseEntity
 {
     public string Email { get; set; }
     public string PasswordHash { get; set; }

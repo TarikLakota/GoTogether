@@ -48,9 +48,9 @@ public static class DynamicDataSeeder
         if (await context.Users.AnyAsync())
             return;
 
-        var hasher = new PasswordHasher<GoTogetherUserEntity>();
+        var hasher = new PasswordHasher<UserEntity>();
 
-        var admin = new GoTogetherUserEntity
+        var admin = new UserEntity
         {
             Email = "admin@GoTogether.local",
             PasswordHash = hasher.HashPassword(null!, "Admin123!"),
@@ -58,7 +58,7 @@ public static class DynamicDataSeeder
             IsEnabled = true,
         };
 
-        var user = new GoTogetherUserEntity
+        var user = new UserEntity
         {
             Email = "manager@GoTogether.local",
             PasswordHash = hasher.HashPassword(null!, "User123!"),
@@ -66,14 +66,14 @@ public static class DynamicDataSeeder
             IsEnabled = true,
         };
 
-        var dummyForSwagger = new GoTogetherUserEntity
+        var dummyForSwagger = new UserEntity
         {
             Email = "string",
             PasswordHash = hasher.HashPassword(null!, "string"),
             IsEmployee = true,
             IsEnabled = true,
         };
-        var dummyForTests = new GoTogetherUserEntity
+        var dummyForTests = new UserEntity
         {
             Email = "test",
             PasswordHash = hasher.HashPassword(null!, "test123"),

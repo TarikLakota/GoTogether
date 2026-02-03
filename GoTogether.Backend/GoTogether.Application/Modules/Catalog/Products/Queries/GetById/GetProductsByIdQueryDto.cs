@@ -1,0 +1,12 @@
+namespace GoTogether.Application.Modules.Catalog.Products.Queries.GetById;
+
+public class GetProductsByIdQueryDto 
+{
+    public required int Id { get; init; }
+    public required string Name { get; init; }
+    public required string? Description {get; set;}
+    public required decimal Price {get; set;}
+    public required int StockQuantity {get; set;}
+    public required string CategoryName {get; set;}
+    public required bool IsEnabled {get; set;}
+}
